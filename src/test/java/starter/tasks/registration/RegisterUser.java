@@ -1,0 +1,54 @@
+package starter.tasks.registration;
+
+import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.actions.SelectFromOptions;
+import net.serenitybdd.screenplay.actions.Upload;
+import starter.ui.registration.RegisterForm;
+
+import java.net.URISyntaxException;
+
+public class RegisterUser implements Task {
+    //Private final solo serain usadas en esta clase y metodo
+    private final String expectedName;
+    private final String expectedLastName;
+    private final String expectedAge;
+    private final String expectedCountry;
+    private final String expectedEmail;
+
+    //Constructor para pasar variables
+    //Los parametros del constructo llegan y se setean a las variables private final
+    public RegisterUser(String expectedName, String expectedLastName, String expectedAge,
+                        String expectedCountry, String expectedEmail) {
+        this.expectedName = expectedName;
+        this.expectedLastName = expectedLastName;
+        this.expectedAge = expectedAge;
+        this.expectedCountry = expectedCountry;
+        this.expectedEmail = expectedEmail;
+
+    }
+
+    @Override
+    public <T extends Actor> void performAs(T actor) {
+        try {
+            actor.attemptsTo(
+                    Enter.theValue(expectedName).into(RegisterForm.INPUT_NAME),
+                    Enter.theValue(expectedLastName).into(RegisterForm.INPUT_LAST_NAME),
+                    Enter.theValue(expectedAge).into(RegisterForm.INPUT_AGE),
+                    SelectFromOptions.byVisibleText(expectedCountry).from(RegisterForm.SELECT_COUNTRY),
+                    Click.on(RegisterForm.INPUT_SEX),
+                    Enter.theValue(expectedEmail).into(RegisterForm.INPUT_EMAIL),
+                    Click.on(RegisterForm.INPUT_MONDAY),
+                    Upload.theClasspathResource("pictures/img.png")
+                            .to(RegisterForm.INPUT_PICTURE),
+                    Click.on(RegisterForm.BUTTON_SAVE)
+            );
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+}
+
